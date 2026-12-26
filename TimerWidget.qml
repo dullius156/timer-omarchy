@@ -20,11 +20,11 @@ Ui.BarWidget {
   readonly property bool finishing: service !== null && service.finishing
   readonly property bool busy: counting || finishing
   readonly property int displaySeconds: service ? (busy ? service.remaining : service.savedSeconds) : 0
-  readonly property string displayTime: formatTime(displaySeconds, ":")
+  readonly property string displayTime: formatTime(displaySeconds)
   property bool opened: false
 
-  function formatTime(total: int, separator: string): string {
-    return String(Math.floor(total / 60)).padStart(2, "0") + separator + String(total % 60).padStart(2, "0")
+  function formatTime(total: int): string {
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0")
   }
 
   function close(): void {
@@ -48,11 +48,11 @@ Ui.BarWidget {
     anchors.fill: parent
     bar: root.bar
     foreground: root.barForeground
-    text: root.vertical ? root.formatTime(root.displaySeconds, "\n") : root.displayTime
-    fixedWidth: root.vertical ? root.barSize : Commons.Style.space(68)
+    text: "󰥔"
+    centerFigures: false
     active: root.finishing
     interactive: root.service !== null && !root.underFullscreen
-    tooltipText: root.finishing ? strings.t("locking") : strings.t("tooltip").arg(root.displayTime)
+    tooltipText: strings.t("tooltip")
     pressFeedbackButtons: Qt.LeftButton
 
     onPressed: function(mouseButton) {
@@ -128,12 +128,12 @@ Ui.BarWidget {
       Text {
         width: parent.width
         textFormat: Text.PlainText
-        text: root.finishing ? strings.t("finished") : strings.t("tooltip").arg(root.displayTime)
+        text: root.displayTime
         color: root.popupColors.text
         font.family: root.themeFont.family
-        font.pixelSize: root.themeFont.subtitle
+        font.pixelSize: root.themeFont.displayLarge
         font.bold: true
-        wrapMode: Text.WordWrap
+        horizontalAlignment: Text.AlignHCenter
       }
 
       Row {
@@ -163,10 +163,11 @@ Ui.BarWidget {
         width: parent.width
         visible: root.finishing
         textFormat: Text.PlainText
-        text: strings.t("locking")
+        text: strings.t("finished") + "\n" + strings.t("locking")
         color: root.popupColors.text
         font.family: root.themeFont.family
         font.pixelSize: root.themeFont.body
+        horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
       }
 
@@ -182,9 +183,10 @@ Ui.BarWidget {
         onClicked: {
           if (root.busy) {
             root.service.cancel()
+            minutes.editor.forceActiveFocus()
           } else {
             root.service.start(minutes.value, seconds.value)
-            root.close()
+            actionButton.forceActiveFocus()
           }
         }
       }

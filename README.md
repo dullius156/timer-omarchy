@@ -19,9 +19,9 @@ Se o Timer ainda não aparecer na barra, use `omarchy bar put io.github.dullius.
 
 ## Uso
 
-1. Clique no contador da barra.
+1. Clique no ícone de relógio da barra.
 2. Digite de 0 a 99 minutos e de 0 a 59 segundos. Use Tab para trocar de campo. A primeira duração é de cinco minutos.
-3. Clique em **Iniciar**. O Timer salva a duração usada e mostra o tempo restante na barra.
+3. Clique em **Iniciar**. O Timer salva a duração usada e mostra o tempo restante em destaque no painel.
 4. Para interromper a contagem ou impedir o bloqueio durante o aviso, reabra o Timer e clique em **Cancelar**.
 
 A duração usada por último é lembrada ao reiniciar o shell. A contagem em andamento é encerrada se o serviço do plugin for recarregado.

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.LocalStorage
 import Quickshell.Io
-import qs.Commons as Commons
 
 QtObject {
   id: root
@@ -56,10 +55,6 @@ QtObject {
     lockDelay.stop()
   }
 
-  property Commons.Translations strings: Commons.Translations {
-    directory: Qt.resolvedUrl("i18n")
-  }
-
   property Timer ticker: Timer {
     interval: 100
     repeat: true
@@ -82,7 +77,7 @@ QtObject {
   property Process notification: Process {
     id: notification
     command: ["omarchy-notification-send", "--app-name", "Timer", "-u", "critical",
-              "-t", "5000", "--transient", root.strings.t("finished"), root.strings.t("locking")]
+              "-t", "5000", "--transient", "Time is up", "The screen will lock in 5 seconds."]
   }
 
   property Process lockCommand: Process {

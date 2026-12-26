@@ -38,11 +38,6 @@ Ui.BarWidget {
 
   onUnderFullscreenChanged: if (underFullscreen) close()
 
-  Commons.Translations {
-    id: strings
-    directory: Qt.resolvedUrl("i18n")
-  }
-
   Ui.WidgetButton {
     id: button
     anchors.fill: parent
@@ -52,7 +47,7 @@ Ui.BarWidget {
     centerFigures: false
     active: root.finishing
     interactive: root.service !== null && !root.underFullscreen
-    tooltipText: strings.t("tooltip")
+    tooltipText: "Timer"
     pressFeedbackButtons: Qt.LeftButton
 
     onPressed: function(mouseButton) {
@@ -144,7 +139,7 @@ Ui.BarWidget {
 
         DurationField {
           id: minutes
-          label: strings.t("minutes")
+          label: "Minutes"
           maximum: root.service ? root.service.maxMinutes : 99
           width: (panel.width - durationFields.spacing) / 2
           onAccepted: seconds.editor.forceActiveFocus()
@@ -152,7 +147,7 @@ Ui.BarWidget {
 
         DurationField {
           id: seconds
-          label: strings.t("seconds")
+          label: "Seconds"
           maximum: 59
           width: minutes.width
           onAccepted: if (actionButton.enabled) actionButton.clicked()
@@ -163,7 +158,7 @@ Ui.BarWidget {
         width: parent.width
         visible: root.finishing
         textFormat: Text.PlainText
-        text: strings.t("finished") + "\n" + strings.t("locking")
+        text: "Time is up\nThe screen will lock in 5 seconds."
         color: root.popupColors.text
         font.family: root.themeFont.family
         font.pixelSize: root.themeFont.body
@@ -173,7 +168,7 @@ Ui.BarWidget {
 
       Ui.Button {
         id: actionButton
-        text: strings.t(root.busy ? "cancel" : "start")
+        text: root.busy ? "Cancel" : "Start"
         foreground: root.popupColors.text
         bordered: true
         focusable: true

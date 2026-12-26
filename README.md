@@ -9,7 +9,7 @@ Run these commands from the repository root.
 ```sh
 PLUGIN_DIR="$HOME/.config/omarchy/plugins/io.github.dullius.timer-omarchy"
 mkdir -p "$PLUGIN_DIR"
-cp -r manifest.json TimerWidget.qml Service.qml README.md LICENSE i18n "$PLUGIN_DIR/"
+cp manifest.json TimerWidget.qml Service.qml README.md LICENSE "$PLUGIN_DIR/"
 omarchy plugin validate "$PLUGIN_DIR"
 omarchy-shell shell rescanPlugins
 omarchy plugin enable io.github.dullius.timer-omarchy

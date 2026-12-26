@@ -1,9 +1,0 @@
-{
-  "tooltip": "Timer",
-  "minutes": "Minutes",
-  "seconds": "Seconds",
-  "start": "Start",
-  "cancel": "Cancel",
-  "finished": "Time is up",
-  "locking": "The screen will lock in 5 seconds."
-}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.dullius.timer-omarchy",
+  "name": "Timer",
+  "version": "1.0.0",
+  "author": "dullius",
+  "description": "A countdown timer that notifies you and locks the Omarchy session five seconds later.",
+  "kinds": ["service", "bar-widget"],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Timer",
+    "description": "Set minutes and seconds from the bar.",
+    "category": "Time",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

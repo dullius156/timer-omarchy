@@ -9,7 +9,7 @@ Da raiz do repositório:
 ```sh
 PLUGIN_DIR="$HOME/.config/omarchy/plugins/io.github.dullius.timer-omarchy"
 mkdir -p "$PLUGIN_DIR"
-cp -r manifest.json BarWidget.qml Service.qml README.md LICENSE i18n "$PLUGIN_DIR/"
+cp -r manifest.json TimerWidget.qml Service.qml README.md LICENSE i18n "$PLUGIN_DIR/"
 omarchy plugin validate "$PLUGIN_DIR"
 omarchy-shell shell rescanPlugins
 omarchy plugin enable io.github.dullius.timer-omarchy
@@ -20,7 +20,7 @@ Se o Timer ainda não aparecer na barra, use `omarchy bar put io.github.dullius.
 ## Uso
 
 1. Clique no contador da barra.
-2. Escolha de 0 a 99 minutos e de 0 a 59 segundos. A primeira duração é de cinco minutos.
+2. Digite de 0 a 99 minutos e de 0 a 59 segundos. Use Tab para trocar de campo. A primeira duração é de cinco minutos.
 3. Clique em **Iniciar**. O Timer salva a duração usada e mostra o tempo restante na barra.
 4. Para interromper a contagem ou impedir o bloqueio durante o aviso, reabra o Timer e clique em **Cancelar**.
 

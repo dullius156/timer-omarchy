@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import qs.Commons as Commons
 import qs.Ui as Ui
@@ -29,6 +31,11 @@ Ui.BarWidget {
     opened = false
   }
 
+  function open(): void {
+    if (service && !underFullscreen)
+      opened = true
+  }
+
   onUnderFullscreenChanged: if (underFullscreen) close()
 
   Commons.Translations {
@@ -49,25 +56,66 @@ Ui.BarWidget {
     pressFeedbackButtons: Qt.LeftButton
 
     onPressed: function(mouseButton) {
-      if (mouseButton === Qt.LeftButton)
-        root.opened = !root.opened
+      if (mouseButton !== Qt.LeftButton)
+        return
+      if (root.opened)
+        root.close()
+      else
+        root.open()
     }
   }
 
-  Ui.PopupCard {
+  Ui.KeyboardPanel {
     id: popup
     anchorItem: button
     bar: root.bar
     owner: root
     open: root.opened && root.service !== null
+    focusTarget: root.busy ? actionButton : minutes.editor
     centerOnBar: root.fixedEdge === "center"
     contentWidth: fittedContentWidth(Commons.Style.space(300))
     contentHeight: fittedContentHeight(panel.implicitHeight)
 
     onOpenChanged: {
       if (open) {
-        minutes.field.value = Math.floor(root.service.savedSeconds / 60)
-        seconds.field.value = root.service.savedSeconds % 60
+        minutes.text = String(Math.floor(root.service.savedSeconds / 60))
+        seconds.text = String(root.service.savedSeconds % 60)
+      }
+    }
+
+    component DurationField: Column {
+      id: field
+
+      required property string label
+      required property int maximum
+      property alias text: input.text
+      property alias editor: input
+      readonly property int value: Number(input.text)
+      readonly property bool valid: value <= maximum
+      signal accepted()
+
+      spacing: Commons.Style.space(4)
+
+      Text {
+        text: field.label
+        textFormat: Text.PlainText
+        color: root.popupColors.text
+        font.family: root.themeFont.family
+        font.pixelSize: root.themeFont.body
+      }
+
+      Ui.TextField {
+        id: input
+        width: field.width
+        foreground: root.popupColors.text
+        maximumLength: 2
+        inputMethodHints: Qt.ImhDigitsOnly
+        validator: RegularExpressionValidator {
+          regularExpression: /^[0-9]{0,2}$/
+        }
+        selectByMouse: true
+        onActiveFocusChanged: if (activeFocus) selectAll()
+        onAccepted: field.accepted()
       }
     }
 
@@ -75,6 +123,7 @@ Ui.BarWidget {
       id: panel
       width: parent.width
       spacing: Commons.Style.space(12)
+      Keys.onEscapePressed: root.close()
 
       Text {
         width: parent.width
@@ -93,20 +142,20 @@ Ui.BarWidget {
         spacing: Commons.Style.space(8)
         visible: !root.busy
 
-        Ui.NumberField {
+        DurationField {
           id: minutes
           label: strings.t("minutes")
-          to: root.service ? root.service.maxMinutes : 99
-          fieldWidth: (panel.width - durationFields.spacing) / 2
-          foreground: root.popupColors.text
+          maximum: root.service ? root.service.maxMinutes : 99
+          width: (panel.width - durationFields.spacing) / 2
+          onAccepted: seconds.editor.forceActiveFocus()
         }
 
-        Ui.NumberField {
+        DurationField {
           id: seconds
           label: strings.t("seconds")
-          to: 59
-          fieldWidth: minutes.fieldWidth
-          foreground: root.popupColors.text
+          maximum: 59
+          width: minutes.width
+          onAccepted: if (actionButton.enabled) actionButton.clicked()
         }
       }
 
@@ -126,13 +175,15 @@ Ui.BarWidget {
         text: strings.t(root.busy ? "cancel" : "start")
         foreground: root.popupColors.text
         bordered: true
-        enabled: root.service !== null && (root.busy || minutes.field.value + seconds.field.value > 0)
+        focusable: true
+        enabled: root.service !== null && (root.busy
+          || (minutes.valid && seconds.valid && minutes.value + seconds.value > 0))
         opacity: actionButton.enabled ? 1 : 0.5
         onClicked: {
           if (root.busy) {
             root.service.cancel()
           } else {
-            root.service.start(minutes.field.value, seconds.field.value)
+            root.service.start(minutes.value, seconds.value)
             root.close()
           }
         }

@@ -8,7 +8,7 @@
   "kinds": ["service", "bar-widget"],
   "entryPoints": {
     "service": "Service.qml",
-    "barWidget": "BarWidget.qml"
+    "barWidget": "TimerWidget.qml"
   },
   "barWidget": {
     "displayName": "Timer",
